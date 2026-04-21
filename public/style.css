@@ -1,0 +1,290 @@
+/* --- Global Body & Background Video Styles --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f5f5;
+}
+
+#bgVideo, #bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -101;
+}
+
+/* --- HEADER STYLES (Shared on all pages) --- */
+#portalHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 94%;
+    padding: 10px 2%;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.header-logo {
+    font-size: 1.4em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Right side of header: nav + language row stacked */
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+/* Top row: nav bar */
+#portalHeader nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+}
+
+/* Second row: centered language selector (B1) */
+.language-row {
+    margin-top: 4px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Navigation buttons */
+.nav-btn, .btn {
+    background: none;
+    border: none;
+    color: white;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.nav-btn:hover {
+    background-color: rgba(255,255,255,0.2);
+}
+
+.nav-btn.active-nav {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+/* Language dropdown */
+#languageSelect {
+    max-width: 100px;
+    min-width: 80px;
+    padding: 5px 8px;
+    font-size: 0.7em;
+    border-radius: 4px;
+    background-color: #222;
+    color: white;
+    border: 1px solid #555;
+}
+
+/* --- Generic content section --- */
+.content-section {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 800px;
+    z-index: 5;
+}
+
+/* --- HOME PAGE STYLES --- */
+#homeSection {
+    max-width: 800px;
+    text-align: center;
+    padding: 50px;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+}
+
+.home-content h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.home-content p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+/* --- PORTAL SECTION (LOGIN/SIGNUP) --- */
+#portalSection {
+    max-width: 400px;
+}
+
+#portalSection .container {
+    padding: 30px;
+    background: rgba(255,255,255,0.98);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    color: #333;
+    text-align: center;
+}
+
+.toggle-buttons {
+    display: flex;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.toggle-buttons a {
+    flex: 1;
+    padding: 12px;
+    font-size: 1.05em;
+    text-decoration: none;
+    background-color: #f0f4f7;
+    color: #555;
+}
+
+.toggle-buttons .active-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.toggle-buttons a:hover:not(.active-btn) {
+    background-color: #e0e6eb;
+}
+
+#portalSection input,
+#portalSection select {
+    width: 100%;
+    max-width: 350px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+#portalSection button[type="submit"] {
+    background-color: #28a745;
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    width: 98%;
+    max-width: 300px;
+    cursor: pointer;
+}
+
+#portalSection button[type="submit"]:hover {
+    background-color: #1e7e34;
+    transform: translateY(-2px);
+}
+
+/* --- FORM CONTAINER (KCET/COMEDK/Private) --- */
+.form-page-container {
+    background-color: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 700px;
+    margin: 80px auto 40px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 5;
+}
+
+.form-page-container h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.form-page-container input,
+.form-page-container select,
+.form-page-container button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.form-page-container button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.form-page-container button:hover {
+    opacity: 0.9;
+}
+
+/* --- Cards and results --- */
+.college-card {
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.results-title {
+    text-align: center;
+    color: #007bff;
+    font-size: 1.8em;
+}
+
+/* --- MOBILE RESPONSIVE FIXES --- */
+@media (max-width: 700px) {
+    #portalHeader {
+        width: 100%;
+        padding: 10px 10px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header-right {
+        width: 100%;
+    }
+
+    #portalHeader nav {
+        justify-content: center;
+    }
+
+    .nav-btn {
+        font-size: 0.85em;
+        padding: 5px 6px;
+    }
+
+    #homeSection {
+        padding: 30px 20px;
+    }
+
+    .home-content h1 {
+        font-size: 2em;
+    }
+}

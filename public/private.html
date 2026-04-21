@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title data-t="portal_title">Pragati</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Video Background CSS START --- */
+        #bgVideo {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -101;
+            filter: brightness(60%);
+        }
+        /* --- Video Background CSS END --- */
+
+        /* Basic Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; padding: 0;
+            background-color: transparent; 
+            color: #333; 
+            position: relative;
+            z-index: 1; 
+        }
+        
+        /* --- Header Styles (APPLYING DARK THEME) --- */
+        #portalHeader {
+            /* CRITICAL CHANGE 1: Black Header Background */
+            background-color: rgba(0, 0, 0, 0.95); 
+            padding: 10px 5%;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); 
+            position: sticky; 
+            top: 0;
+            z-index: 100;
+            width: 90%; 
+            margin: 0 auto;
+        }
+        .header-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            /* CRITICAL CHANGE 2: White Logo Content */
+            color: white; 
+        }
+        
+        /* Navigation Links Styling */
+        #portalHeader nav {
+            display: flex; 
+            justify-content: flex-end; 
+            align-items: center; 
+            flex-wrap: wrap; 
+        }
+        #portalHeader nav a { 
+            text-decoration: none; 
+            /* CRITICAL CHANGE 3: White Link Text (Light Gray) */
+            color: #eee; 
+            margin-left: 10px; 
+            padding: 8px 12px; 
+            border-radius: 6px; 
+            transition: background-color 0.2s, color 0.2s; 
+            
+            /* Alignment fixes */
+            display: inline-flex; 
+            align-items: center; 
+            height: 20px; 
+        }
+        #portalHeader nav a:hover { 
+            background-color: rgba(255, 255, 255, 0.15); 
+            color: white;
+        }
+        .active-nav { 
+            /* CRITICAL CHANGE 4: Blue background for active link */
+            background-color: #007bff !important; 
+            color: white !important; 
+        }
+        
+        /* Language Selector Style for Private Exams Page */
+        #languageSelect {
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 1em;
+            margin-left: 10px;
+            max-width: 90px;
+        }
+        /* --- End Header Styles --- */
+
+
+        .content-section {
+            padding: 40px 5%;
+            text-align: center;
+            background-color: transparent; 
+            color: white; 
+        }
+        h1 {
+            color: #ffffff; 
+            margin-bottom: 10px;
+        }
+        /* --- Table Styles --- */
+        .exam-table {
+            width: 100%; max-width: 1300px; margin: 30px auto; border-collapse: collapse; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
+            /* ⭐ Change to ensure the main table container is opaque white */
+            background-color: white; 
+            font-size: 0.9em;
+        }
+        .exam-table th, .exam-table td {
+            border: 1px solid #ddd; padding: 12px 10px; text-align: left; vertical-align: top; 
+            /* ⭐ Ensure all cells are white with dark text */
+            background-color: white; 
+            color: #333;
+        }
+        .exam-table th {
+            /* Keep header distinct */
+            background-color: #f2f2f2; 
+            color: #007bff; 
+            font-weight: bold;
+        }
+        .exam-table tr:hover {
+            background-color: #f0f8ff; 
+        }
+        /* Link and Text Adjustments */
+        .register-link {
+            text-decoration: none;
+            color: #007bff; 
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .register-link:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        .fee-note {
+            font-size: 0.8em;
+            /* ⭐ Ensure fee notes are dark grey for contrast */
+            color: #555; 
+            display: block;
+            margin-top: 5px;
+        }
+        .complex-fee {
+            font-size: 0.9em;
+            line-height: 1.3;
+        }
+        /* Responsive Table Styling (for mobile) */
+        @media (max-width: 768px) {
+            #portalHeader {
+                width: 100%; padding: 10px; flex-direction: column; align-items: flex-start;
+            }
+            .exam-table, .exam-table tbody, .exam-table tr, .exam-table td {
+                display: block;
+            }
+            .exam-table thead {
+                display: none;
+            }
+            .exam-table td {
+                text-align: right; padding-left: 50%; position: relative;
+            }
+            .exam-table td::before {
+                content: attr(data-label); left: 0; width: 45%; padding-left: 10px; font-weight: bold; text-align: left; color: #007bff; 
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <video autoplay muted loop id="bgVideo">
+        <source src="background.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <header id="portalHeader">
+        <div class="header-logo">PRAGATI</div>
+        <nav>
+            <a href="auth.html" class="nav-btn" data-t="home">Home</a>
+            <a href="rank.html" class="nav-btn" data-t="kcet">KCET</a>
+            <a href="rank1.html" class="nav-btn" data-t="comedk">COMEDK</a>
+            <a href="private.html" class="nav-btn active-nav" data-t="private">Private Exams</a>
+            <a href="login.html" class="nav-btn" data-t="login">Login/Signup</a>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="hi">हिंदी</option>
+            </select>
+        </nav>
+    </header>
+    <section id="privateSection" class="content-section active-section">
+        <h1 data-t="private_title">Private Entrance Exams for B.Tech/B.E. in Bengaluru 🛠️</h1>
+        <p data-t="private_subtitle">This table lists the primary university-specific entrance tests for undergraduate Engineering admissions in Bangalore, focusing on the autonomous private universities.</p>
+
+        <table class="exam-table">
+            <thead>
+                <tr>
+                    <th data-t="col_uni">University Name</th>
+                    <th data-t="col_exam">Private Entrance Exam</th>
+                    <th data-t="col_fee">Exam Fee (INR)</th>
+                    <th data-t="col_other_fee">Application/Other Fee (INR)</th>
+                    <th data-t="col_courses">Key Engineering Disciplines</th>
+                    <th data-t="col_link">Registration Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-label="University Name" data-t="rvu_uni">RV University (RVU)</td>
+                    <td data-label="Entrance Exam" data-t="rvu_exam">RVSAT</td>
+                    <td data-label="Exam Fee">₹1,000</td>
+                    <td data-label="Application/Other Fee" data-t="na">N/A</td>
+                    <td data-label="Courses" data-t="rvu_courses">CSE, ECE etc.</td>
+                    <td data-label="Registration Link"><a href="https://rvu.edu.in/admissions" class="register-link" target="_blank" data-t="rvu_link">Apply to RV University</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="pes_uni">PES University</td>
+                    <td data-label="Entrance Exam" data-t="pes_exam">PESSAT</td>
+                    <td data-label="Exam Fee">₹1,200</td>
+                    <td data-label="Application/Other Fee" data-t="na">N/A</td>
+                    <td data-label="Courses" data-t="pes_courses">CSE, ECE, Mechanical, Civil, AI & ML, Data Science</td>
+                    <td data-label="Registration Link"><a href="https://admissions.pes.edu/" class="register-link" target="_blank" data-t="pes_link">Apply to PES University</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="mahe_uni">MAHE (Manipal Academy of Higher Education) - Bengaluru Campus</td>
+                    <td data-label="Entrance Exam" data-t="mahe_exam">MET (Manipal Entrance Test)</td>
+                    <td data-label="Exam Fee" data-t="mahe_exam_fee">₹1,400(For Entrance Test)</td>
+                    <td data-label="Application/Other Fee" data-t="mahe_app_fee">₹600(General Application)</td>
+                    <td data-label="Courses" data-t="mahe_courses">CSE, IT, ECE, Mechanical, Electrical, Mechatronics</td>
+                    <td data-label="Registration Link"><a href="https://manipal.edu/mu.html" class="register-link" target="_blank" data-t="mahe_link">Apply to MAHE</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="dsu_uni">Dayananda Sagar University (DSU)</td>
+                    <td data-label="Entrance Exam" data-t="dsu_exam">DSAT (Dayananda Sagar Admission Test)</td>
+                    <td data-label="Exam Fee">₹1,000</td>
+                    <td data-label="Application/Other Fee" data-t="na">N/A</td>
+                    <td data-label="Courses" data-t="dsu_courses">CSE, ECE, Mechanical, Civil, Artificial Intelligence, IoT</td>
+                    <td data-label="Registration Link"><a href="https://dsu.edu.in/admissions/" class="register-link" target="_blank" data-t="dsu_link">Apply to DSU</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="reva_uni">REVA University</td>
+                    <td data-label="Entrance Exam" data-t="reva_exam">REVA CET (REVA Common Entrance Test)</td>
+                    <td data-label="Exam Fee">₹1,000</td>
+                    <td data-label="Application/Other Fee" data-t="na">N/A</td>
+                    <td data-label="Courses" data-t="reva_courses">B.Tech in CSE, ECE, AI & ML, Cloud Computing</td>
+                    <td data-label="Registration Link"><a href="https://reva.edu.in/admissions/" class="register-link" target="_blank" data-t="reva_link">Apply to REVA University</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="alliance_uni">Alliance University</td>
+                    <td data-label="Entrance Exam" data-t="alliance_exam">AUEET / AUSAT</td>
+                    <td data-label="Exam Fee">₹200</td>
+                    <td data-label="Application/Other Fee" data-t="na">N/A</td>
+                    <td data-label="Courses" data-t="alliance_courses">CSE, ECE, Aerospace, Mechatronics, Civil, IT</td>
+                    <td data-label="Registration Link"><a href="https://alliance.edu.in/admissions/" class="register-link" target="_blank" data-t="alliance_link">Apply to Alliance University</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="jain_uni">Jain (Deemed-to-be University)</td>
+                    <td data-label="Entrance Exam" data-t="jain_exam">JET (Jain Entrance Test)</td>
+                    <td data-label="Exam Fee">₹600</td>
+                    <td data-label="Application/Other Fee" data-t="na">N/A</td>
+                    <td data-label="Courses" data-t="jain_courses">B.Tech in CSE, AI & ML, Aerospace, Civil, ECE, IT</td>
+                    <td data-label="Registration Link"><a href="https://jainuniversity.ac.in/admissions/" class="register-link" target="_blank" data-t="jain_link">Apply to Jain University</a></td>
+                </tr>
+                <tr>
+                    <td data-label="University Name" data-t="christ_uni">Christ (Deemed-to-be University)</td>
+                    <td data-label="Entrance Exam" data-t="christ_exam">Accepts JEE Main / COMEDK</td>
+                    <td data-label="Exam Fee" class="complex-fee" data-t="christ_exam_fee">
+                        N/A for B.Tech Admission
+                    </td>
+                    <td data-label="Application/Other Fee" class="complex-fee" data-t="christ_app_fee">
+                        **General:** ₹1,000<span class="fee-note" data-t="christ_note_app">(For B.Tech Application Form)</span>
+                        <span class="fee-note" data-t="christ_note_cuet">Note: Christ's CUET is for non-Engineering UG courses.</span>
+                    </td>
+                    <td data-label="Courses" data-t="christ_courses">B.Tech programs in CSE, ECE, EEE, Civil, Mechanical.</td>
+                    <td data-label="Registration Link"><a href="https://christuniversity.in/admissions" class="register-link" target="_blank" data-t="christ_link">Apply to Christ University</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size: 0.8em; margin-top: 30px; color: white;" data-t="disclaimer">
+            **Disclaimer:** Entrance exam fees and B.Tech admission criteria are based on the latest available information and may change. Always verify the fees and eligibility directly on the university's official admissions portal.
+        </p>
+    </section>
+
+    <script>
+        const translations = {
+            en: {
+                portal_title: "Pragati", home: "Home", kcet: "KCET", comedk: "COMEDK", private: "Private Exams", login: "Login/Signup",
+                private_title: "Private Entrance Exams for B.Tech/B.E. in Bengaluru 🛠️", private_subtitle: "This table lists the primary university-specific entrance tests for undergraduate Engineering admissions in Bangalore, focusing on the autonomous private universities.",
+                col_uni: "University Name", col_exam: "Private Entrance Exam", col_fee: "Exam Fee (INR)", col_other_fee: "Application/Other Fee (INR)", col_courses: "Key Engineering Disciplines", col_link: "Registration Link",
+                rvu_uni: "RV University (RVU)", rvu_exam: "RVSAT", rvu_courses: "CSE, ECE etc.", rvu_link: "Apply to RV University",
+                pes_uni: "PES University", pes_exam: "PESSAT", pes_courses: "CSE, ECE, Mechanical, Civil, AI & ML, Data Science", pes_link: "Apply to PES University",
+                mahe_uni: "MAHE (Manipal Academy of Higher Education) - Bengaluru Campus", mahe_exam: "MET (Manipal Entrance Test)", mahe_exam_fee: "₹1,400(For Entrance Test)", mahe_app_fee: "₹600", mahe_courses: "CSE, IT, ECE, Mechanical, Electrical, Mechatronics", mahe_link: "Apply to MAHE",
+                dsu_uni: "Dayananda Sagar University (DSU)", dsu_exam: "DSAT (Dayananda Sagar Admission Test)", dsu_courses: "CSE, ECE, Mechanical, Civil, Artificial Intelligence, IoT", dsu_link: "Apply to DSU",
+                reva_uni: "REVA University", reva_exam: "REVA CET (REVA Common Entrance Test)", reva_courses: "B.Tech in CSE, ECE, AI & ML, Cloud Computing", reva_link: "Apply to REVA University",
+                alliance_uni: "Alliance University", alliance_exam: "AUEET / AUSAT", alliance_courses: "CSE, ECE, Aerospace, Mechatronics, Civil, IT", alliance_link: "Apply to Alliance University",
+                jain_uni: "Jain (Deemed-to-be University)", jain_exam: "JET (Jain Entrance Test)", jain_courses: "B.Tech in CSE, AI & ML, Aerospace, Civil, ECE, IT", jain_link: "Apply to Jain University",
+                christ_uni: "Christ (Deemed-to-be University)", christ_exam: "Accepts JEE Main / COMEDK", christ_exam_fee: "N/A for B.Tech Admission", christ_app_fee: "**General:** ₹1,000<span class=\"fee-note\">(For B.Tech Application Form)</span>\n<span class=\"fee-note\">Note: Christ's CUET is for non-Engineering UG courses.</span>", christ_courses: "B.Tech programs in CSE, ECE, EEE, Civil, Mechanical.", christ_link: "Apply to Christ University",
+                christ_note_app: "(For B.Tech Application Form)", christ_note_cuet: "Note: Christ's CUET is for non-Engineering UG courses.", na: "N/A",
+                disclaimer: "**Disclaimer:** Entrance exam fees and B.Tech admission criteria are based on the latest available information and may change. Always verify the fees and eligibility directly on the university's official admissions portal."
+            },
+            kn: {
+                portal_title: "ಪ್ರಗತಿ", home: "ಮುಖಪುಟ", kcet: "ಕೆಸಿಇಟಿ", comedk: "ಕಾಮೆಡಿಕೆ", private: "ಖಾಸಗಿ ಪರೀಕ್ಷೆಗಳು", login: "ಲಾಗಿನ್/ಸೈನ್ ಅಪ್",
+                private_title: "ಬೆಂಗಳೂರಿನಲ್ಲಿ B.Tech/B.E. ಗಾಗಿ ಖಾಸಗಿ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳು 🛠️", private_subtitle: "ಈ ಕೋಷ್ಟಕವು ಬೆಂಗಳೂರಿನಲ್ಲಿನ ಸ್ವಾಯತ್ತ ಖಾಸಗಿ ವಿಶ್ವವಿದ್ಯಾಲಯಗಳ ಪದವಿಪೂರ್ವ ಎಂಜಿನಿಯರಿಂಗ್ ಪ್ರವೇಶಗಳಿಗಾಗಿ ಪ್ರಾಥಮಿಕ ವಿಶ್ವವಿದ್ಯಾಲಯ-ನಿರ್ದಿಷ್ಟ ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ.",
+                col_uni: "ವಿಶ್ವವಿದ್ಯಾಲಯದ ಹೆಸರು", col_exam: "ಖಾಸಗಿ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ", col_fee: "ಪರೀಕ್ಷಾ ಶುಲ್ಕ (INR)", col_other_fee: "ಅರ್ಜಿ/ಇತರ ಶುಲ್ಕ (INR)", col_courses: "ಪ್ರಮುಖ ಎಂಜಿನಿಯರಿಂಗ್ ವಿಭಾಗಗಳು", col_link: "ನೋಂದಣಿ ಲಿಂಕ್",
+                rvu_uni: "ಆರ್ವಿ ವಿಶ್ವವಿದ್ಯಾಲಯ (RVU)", rvu_exam: "ಆರ್‌ವಿಎಸ್‌ಎಟಿ", rvu_courses: "ಸಿಎಸ್‌ಇ, ಇಸಿಇ ಇತ್ಯಾದಿ.", rvu_link: "ಆರ್ವಿ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                pes_uni: "ಪಿಇಎಸ್ ವಿಶ್ವವಿದ್ಯಾಲಯ", pes_exam: "ಪಿಇಎಸ್‌ಎಸ್‌ಎಟಿ", pes_courses: "ಸಿಎಸ್‌ಇ, ಇಸಿಇ, ಮೆಕ್ಯಾನಿಕಲ್, ಸಿವಿಲ್, ಎಐ ಮತ್ತು ಎಂಎಲ್, ಡೇಟಾ ಸೈನ್ಸ್", pes_link: "ಪಿಇಎಸ್ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                mahe_uni: "ಮಾಹೆ (ಮಣಿಪಾಲ್ ಅಕಾಡೆಮಿ ಆಫ್ ಹೈಯರ್ ಎಜುಕೇಶನ್) - ಬೆಂಗಳೂರು ಕ್ಯಾಂಪಸ್", mahe_exam: "ಎಂಇಟಿ (ಮಣಿಪಾಲ್ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ)", mahe_exam_fee: "₹1,400(ಪ್ರವೇಶ ಪರೀಕ್ಷೆಗೆ)", mahe_app_fee: "₹600(ಸಾಮಾನ್ಯ ಅರ್ಜಿ)", mahe_courses: "ಸಿಎಸ್‌ಇ, ಐಟಿ, ಇಸಿಇ, ಮೆಕ್ಯಾನಿಕಲ್, ಎಲೆಕ್ಟ್ರಿಕಲ್, ಮೆಕಾಟ್ರಾನಿಕ್ಸ್", mahe_link: "ಮಾಹೆಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                dsu_uni: "ದಯಾನಂದ ಸಾಗರ ವಿಶ್ವವಿದ್ಯಾಲಯ (DSU)", dsu_exam: "ಡಿಎಸ್‌ಎಟಿ (ದಯಾನಂದ ಸಾಗರ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ)", dsu_courses: "ಸಿಎಸ್‌ಇ, ಇಸಿಇ, ಮೆಕ್ಯಾನಿಕಲ್, ಸಿವಿಲ್, ಆರ್ಟಿಫಿಶಿಯಲ್ ಇಂಟೆಲಿಜೆನ್ಸ್, ಐಒಟಿ", dsu_link: "ಡಿಎಸ್‌ಯುಗೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                reva_uni: "ರೇವಾ ವಿಶ್ವವಿದ್ಯಾಲಯ", reva_exam: "ರೇವಾ ಸಿಇಟಿ (ರೇವಾ ಸಾಮಾನ್ಯ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ)", reva_courses: "ಬಿ.ಟೆಕ್ ಸಿಎಸ್‌ಇ, ಇಸಿಇ, ಎಐ ಮತ್ತು ಎಂಎಲ್, ಕ್ಲೌಡ್ ಕಂಪ್ಯೂಟಿಂಗ್", reva_link: "ರೇವಾ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                alliance_uni: "ಅಲಿಯನ್ಸ್ ವಿಶ್ವವಿದ್ಯಾಲಯ", alliance_exam: "ಎಯುಇಇಟಿ / ಎಯುಎಸ್‌ಎಟಿ", alliance_courses: "ಸಿಎಸ್‌ಇ, ಇಸಿಇ, ಏರೋಸ್ಪೇಸ್, ಮೆಕಾಟ್ರಾನಿಕ್ಸ್, ಸಿವಿಲ್, ಐಟಿ", alliance_link: "ಅಲಿಯನ್ಸ್ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                jain_uni: "ಜೈನ್ (ಡೀಮ್ಡ್-ಟು-ಬಿ ವಿಶ್ವವಿದ್ಯಾಲಯ)", jain_exam: "ಜೆಇಟಿ (ಜೈನ್ ಪ್ರವೇಶ ಪರೀಕ್ಷೆ)", jain_courses: "ಬಿ.ಟೆಕ್ ಸಿಎಸ್‌ಇ, ಎಐ ಮತ್ತು ಎಂಎಲ್, ಏರೋಸ್ಪೇಸ್, ಸಿವಿಲ್, ಇಸಿಇ, ಐಟಿ", jain_link: "ಜೈನ್ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                christ_uni: "ಕ್ರೈಸ್ಟ್ (ಡೀಮ್ಡ್-ಟು-ಬಿ ವಿಶ್ವವಿದ್ಯಾಲಯ)", christ_exam: "ಜೆಇಇ ಮುಖ್ಯ / ಕಾಮೆಡ್ಕೆ ಸ್ವೀಕರಿಸುತ್ತದೆ", christ_exam_fee: "ಬಿ.ಟೆಕ್ ಪ್ರವೇಶಕ್ಕೆ ಎನ್/ಎ", christ_app_fee: "**ಸಾಮಾನ್ಯ:** ₹1,000<span class=\"fee-note\">(ಬಿ.ಟೆಕ್ ಅರ್ಜಿ ನಮೂನೆಗೆ)</span>\n<span class=\"fee-note\">ಗಮನಿಸಿ: ಕ್ರೈಸ್ಟ್‌ನ CUET ಎಂಜಿನಿಯರಿಂಗ್-ಅಲ್ಲದ ಯುಜಿ ಕೋರ್ಸ್‌ಗಳಿಗೆ.</span>", christ_courses: "ಸಿಎಸ್‌ಇ, ಇಸಿಇ, ಇಇಇ, ಸಿವಿಲ್, ಮೆಕ್ಯಾನಿಕಲ್‌ನಲ್ಲಿ ಬಿ.ಟೆಕ್ ಕಾರ್ಯಕ್ರಮಗಳು.", christ_link: "ಕ್ರೈಸ್ಟ್ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಅರ್ಜಿ ಸಲ್ಲಿಸಿ",
+                christ_note_app: "(ಬಿ.ಟೆಕ್ ಅರ್ಜಿ ನಮೂನೆಗೆ)", christ_note_cuet: "ಗಮನಿಸಿ: ಕ್ರೈಸ್ಟ್‌ನ CUET ಎಂಜಿನಿಯರಿಂಗ್-ಅಲ್ಲದ ಯುಜಿ ಕೋರ್ಸ್‌ಗಳಿಗೆ.", na: "ಲಭ್ಯವಿಲ್ಲ",
+                disclaimer: "**ಹಕ್ಕು ನಿರಾಕರಣೆ:** ಪ್ರವೇಶ ಪರೀಕ್ಷೆಯ ಶುಲ್ಕಗಳು ಮತ್ತು ಬಿ.ಟೆಕ್ ಪ್ರವೇಶ ಮಾನದಂಡಗಳು ಇತ್ತೀಚಿನ ಲಭ್ಯವಿರುವ ಮಾಹಿತಿಯನ್ನು ಆಧರಿಸಿವೆ ಮತ್ತು ಬದಲಾಗಬಹುದು. ಶುಲ್ಕಗಳು ಮತ್ತು ಅರ್ಹತೆಯನ್ನು ಯಾವಾಗಲೂ ವಿಶ್ವವಿದ್ಯಾಲಯದ ಅಧಿಕೃತ ಪ್ರವೇಶ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+            },
+            hi: {
+                portal_title: "प्रगति", home: "होम", kcet: "केसीईटी", comedk: "कोमेडके", private: "प्राइवेट परीक्षाएँ", login: "लॉगिन / साइनअप",
+                private_title: "बेंगलुरु में बी.टेक/बी.ई. के लिए निजी प्रवेश परीक्षाएँ 🛠️", private_subtitle: "यह तालिका बेंगलुरु में स्नातक इंजीनियरिंग प्रवेश के लिए प्राथमिक विश्वविद्यालय-विशिष्ट प्रवेश परीक्षाओं को सूचीबद्ध करती है, जो स्वायत्त निजी विश्वविद्यालयों पर केंद्रित है।",
+                col_uni: "विश्वविद्यालय का नाम", col_exam: "निजी प्रवेश परीक्षा", col_fee: "परीक्षा शुल्क (INR)", col_other_fee: "आवेदन/अन्य शुल्क (INR)", col_courses: "प्रमुख इंजीनियरिंग विषय", col_link: "पंजीकरण लिंक",
+                rvu_uni: "आरवी विश्वविद्यालय (RVU)", rvu_exam: "आरवीएसएटी", rvu_courses: "सीएसई, ईसीई आदि", rvu_link: "आरवी विश्वविद्यालय में आवेदन करें",
+                pes_uni: "पीईएस विश्वविद्यालय", pes_exam: "पीईएसएसएटी", pes_courses: "सीएसई, ईसीई, मैकेनिकल, सिविल, एआई और एमएल, डेटा साइंस", pes_link: "पीईएस विश्वविद्यालय में आवेदन करें",
+                mahe_uni: "एमएएचई (मणिपाल एकेडमी ऑफ हायर एजुकेशन) - बेंगलुरु कैंपस", mahe_exam: "एमईटी (मणिपाल प्रवेश परीक्षा)", mahe_exam_fee: "₹1,400(प्रवेश परीक्षा के लिए)", mahe_app_fee: "₹600(सामान्य आवेदन)", mahe_courses: "सीएसई, आईटी, ईसीई, मैकेनिकल, इलेक्ट्रिकल, मेकाट्रॉनिक्स", mahe_link: "एमएएचई में आवेदन करें",
+                dsu_uni: "दयानंद सागर विश्वविद्यालय (DSU)", dsu_exam: "डीएसएटी (दयानंद सागर प्रवेश परीक्षा)", dsu_courses: "सीएसई, ईसीई, मैकेनिकल, सिविल, आर्टिफिशियल इंटेलिजेंस, आईओटी", dsu_link: "डीएसयू में आवेदन करें",
+                reva_uni: "रेवा विश्वविद्यालय", reva_exam: "रेवा सीईटी (रेवा कॉमन एंट्रेंस टेस्ट)", reva_courses: "बी.टेक सीएसई, ईसीई, एआई और एमएल, क्लाउड कंप्यूटिंग", reva_link: "रेवा विश्वविद्यालय में आवेदन करें",
+                alliance_uni: "एलायंस विश्वविद्यालय", alliance_exam: "एयूईईटी / एयूएसएटी", alliance_courses: "सीएसई, ईसीई, एयरोस्पेस, मेकाट्रॉनिक्स, सिविल, आईटी", alliance_link: "एलायंस विश्वविद्यालय में आवेदन करें",
+                jain_uni: "जैन (मानित-विश्वविद्यालय)", jain_exam: "जेईटी (जैन प्रवेश परीक्षा)", jain_courses: "बी.टेक सीएसई, एआई और एमएल, एयरोस्पेस, सिविल, ईसीई, आईटी", jain_link: "जैन विश्वविद्यालय में आवेदन करें",
+                christ_uni: "क्राइस्ट (मानित-विश्वविद्यालय)", christ_exam: "जेईई मेन / कोमेडके स्वीकार करता है", christ_exam_fee: "बी.टेक प्रवेश के लिए लागू नहीं", christ_app_fee: "**सामान्य:** ₹1,000<span class=\"fee-note\">(बी.टेक आवेदन फॉर्म के लिए)</span>\n<span class=\"fee-note\">ध्यान दें: क्राइस्ट का CUET गैर-इंजीनियरिंग यूजी पाठ्यक्रमों के लिए है।</span>", christ_courses: "सीएसई, ईसीई, ईईई, सिविल, मैकेनिकल में बी.टेक कार्यक्रम।", christ_link: "क्राइस्ट विश्वविद्यालय में आवेदन करें",
+                christ_note_app: "(बी.टेक आवेदन फॉर्म के लिए)", christ_note_cuet: "ध्यान दें: क्राइस्ट का CUET गैर-इंजीनियरिंग यूजी पाठ्यक्रमों के लिए है।", na: "लागू नहीं",
+                disclaimer: "**अस्वीकरण:** प्रवेश परीक्षा शुल्क और बी.टेक प्रवेश मानदंड नवीनतम उपलब्ध जानकारी पर आधारित हैं और बदल सकते हैं। शुल्क और पात्रता को हमेशा विश्वविद्यालय के आधिकारिक प्रवेश पोर्टल पर सीधे सत्यापित करें।"
+            }
+        };
+
+        function translatePage(lang) {
+            document.querySelectorAll("[data-t]").forEach(el => {
+                const key = el.getAttribute("data-t");
+                let text = translations[lang][key];
+
+                if (el.classList.contains('complex-fee')) {
+                    // Handle complex fee structures with embedded <span class="fee-note">
+                    // NOTE: This logic needs to be robust enough to handle the HTML structure.
+                    // For simplicity and adherence to the structure, we will use innerHTML for complex-fee cells.
+                    if (key === 'christ_app_fee') {
+                        const appFeeNote = translations[lang]['christ_note_app'] || '(For B.Tech Application Form)';
+                        const cuetNote = translations[lang]['christ_note_cuet'] || 'Note: Christ\'s CUET is for non-Engineering UG courses.';
+                        
+                        el.innerHTML = `
+                            **General:** ₹1,000<span class="fee-note">${appFeeNote}</span>
+                            <span class="fee-note">${cuetNote}</span>
+                        `;
+                    } else if (key === 'mahe_app_fee' || key === 'mahe_exam_fee') {
+                        // For MAHE, we ensure the HTML span structure is preserved
+                        el.innerHTML = text;
+                    } else {
+                         el.textContent = text;
+                    }
+                } else if (text) {
+                    el.textContent = text; 
+                }
+            });
+            // Store selected language
+            localStorage.setItem('selectedLanguage', lang);
+        }
+
+        const langSelect = document.getElementById("languageSelect");
+        const storedLang = localStorage.getItem('selectedLanguage') || 'en'; // Default to 'en'
+
+        // Set the dropdown value and translate on load
+        langSelect.value = storedLang;
+        translatePage(storedLang);
+
+        // Add event listener for change
+        langSelect.addEventListener("change", function() {
+            translatePage(this.value);
+        });
+    </script>
+</body>
+</html>

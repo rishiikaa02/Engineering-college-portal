@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PEC Portal - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video autoplay muted loop id="bgVideo">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+
+  <header id="portalHeader">
+    <div class="header-logo">PRAGATI</div>
+
+    <div class="header-right">
+      <nav>
+        <a href="auth.html" class="nav-btn" data-t="home">Home</a>
+        <a href="rank.html" class="nav-btn" data-t="kcet">KCET</a>
+        <a href="rank1.html" class="nav-btn" data-t="comedk">COMEDK</a>
+        <a href="private.html" class="nav-btn" data-t="private">Private Exams</a>
+        <a href="login.html" class="nav-btn active-nav" data-t="login">Login/Signup</a>
+      </nav>
+
+      <div class="language-row">
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिंदी</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <section id="portalSection" class="content-section">
+    <div class="container">
+      <h2>PRAGATI</h2>
+      <h3 data-t="login_heading">Engineering College Portal Login</h3>
+
+      <div class="toggle-buttons">
+        <a href="login.html" class="active-btn" data-t="toggle_login">Login</a>
+        <a href="signup.html" data-t="toggle_signup">Signup</a>
+      </div>
+
+      <form id="loginForm">
+        <input type="email" id="loginEmail" name="email" placeholder="Email" required>
+        <input type="password" id="loginPassword" name="password" placeholder="Password" required>
+
+        <select id="loginRole" name="role" required>
+          <option value="" data-t="select_role_option">Select Role</option>
+          <option value="student" data-t="role_student">Student</option>
+          <option value="parent" data-t="role_parent">Parent</option>
+          <option value="teacher" data-t="role_teacher">Teacher</option>
+        </select>
+
+        <select id="loginExam" name="exam" required>
+          <option value="" data-t="select_exam_option">Select Exam Type</option>
+          <option value="kcet" data-t="exam_kcet">KCET</option>
+          <option value="comedk" data-t="exam_comedk">COMEDK</option>
+          <option value="private_exam" data-t="exam_private">Private College Entrance Exam</option>
+        </select>
+
+        <div class="g-recaptcha" data-sitekey="6LczHtkrAAAAACgKhwA5EoUhhfxAVVKl6Tw8XJMp"></div>
+
+        <button type="submit" data-t="login_btn">Login</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script src="translations.js"></script>
+
+  <script>
+    let loginCaptchaWidget;
+    const RECAPTCHA_SITE_KEY = '6LczHtkrAAAAACgKhwA5EoUhhfxAVVKl6Tw8XJMp';
+    const LANGUAGE_STORAGE_KEY = 'portalLanguage';
+
+    // --- Language Persistence Data (for stability) ---
+    const localTranslations = {
+        en: {
+            home: "Home", kcet: "KCET", comedk: "COMEDK", private: "Private Exams", login: "Login/Signup",
+            toggle_login: "Login", toggle_signup: "Signup", login_btn: "Login",
+            select_role_option: "Select Role", role_student: "Student", role_parent: "Parent", role_teacher: "Teacher",
+            select_exam_option: "Select Exam Type", exam_kcet: "KCET", exam_comedk: "COMEDK", exam_private: "Private College Entrance Exam"
+        },
+        kn: {
+            home: "ಮುಖಪುಟ", kcet: "ಕೆಸಿಇಟಿ", comedk: "ಕಾಮೆಡ್ ಕೆ", private: "ಖಾಸಗಿ ಪರೀಕ್ಷೆಗಳು", login: "ಲಾಗಿನ್/ಸೈನ್ ಅಪ್",
+            toggle_login: "ಲಾಗಿನ್", toggle_signup: "ಸೈನ್ ಅಪ್", login_btn: "ಲಾಗಿನ್",
+            select_role_option: "ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ", role_student: "ವಿದ್ಯಾರ್ಥಿ", role_parent: "ಪೋಷಕರು", role_teacher: "ಶಿಕ್ಷಕರು",
+            select_exam_option: "ಪರೀಕ್ಷೆಯ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ", exam_kcet: "ಕೆಸಿಇಟಿ", exam_comedk: "ಕಾಮೆಡ್ ಕೆ", exam_private: "ಖಾಸಗಿ ಕಾಲೇಜು ಪ್ರವೇಶ ಪರೀಕ್ಷೆ"
+        },
+        hi: {
+            home: "होम", kcet: "केसीईटी", comedk: "कोमेडके", private: "प्राइवेट परीक्षा", login: "लॉगिन/साइनअप",
+            toggle_login: "लॉगिन", toggle_signup: "साइनअप", login_btn: "लॉगिन",
+            select_role_option: "भूमिका चुनें", role_student: "छात्र", role_parent: "माता-पिता", role_teacher: "शिक्षक",
+            select_exam_option: "परीक्षा प्रकार चुनें", exam_kcet: "केसीईटी", exam_comedk: "कोमेडके", exam_private: "निजी कॉलेज प्रवेश परीक्षा"
+        }
+    };
+
+    function applyPersistentLanguage(lang) {
+        document.querySelectorAll("[data-t]").forEach(el => {
+            let key = el.getAttribute("data-t");
+            if (localTranslations[lang] && localTranslations[lang][key]) {
+                el.textContent = localTranslations[lang][key];
+            }
+        });
+        document.getElementById("languageSelect").value = lang;
+    }
+
+    document.getElementById("languageSelect").addEventListener("change", function() {
+        const newLang = this.value;
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, newLang);
+        applyPersistentLanguage(newLang); 
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'en';
+        applyPersistentLanguage(savedLang);
+    });
+    // --- End Language Persistence Data ---
+
+    function onRecaptchaLoad() {
+      loginCaptchaWidget = grecaptcha.render('loginCaptcha', {
+        'sitekey': RECAPTCHA_SITE_KEY
+      });
+    }
+
+    // --------- Login handler WITH FINAL REDIRECTION FIX ---------
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      const role = document.getElementById("loginRole").value;
+      const exam = document.getElementById("loginExam").value; // Used for client-side redirection
+      const token = grecaptcha.getResponse(loginCaptchaWidget);
+
+      if (!token) { 
+        alert("Please complete the captcha"); 
+        return; 
+      }
+
+      const res = await fetch("http://localhost:5000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          email, password, role, exam, 
+          "g-recaptcha-response": token 
+        })
+      });
+      
+      const data = await res.json();
+      alert(data.message || data.error);
+      
+      // FINAL REDIRECTION LOGIC: We prioritize client-side redirection based on the selected exam
+      // if the login was successful (res.ok), overriding any potentially incorrect backend redirect.
+      if (res.ok) {
+          switch (exam) {
+              case 'kcet':
+                  window.location.href = 'rank.html';
+                  break;
+              case 'comedk':
+                  window.location.href = 'rank1.html';
+                  break;
+              case 'private_exam':
+                  window.location.href = 'private.html';
+                  break;
+              default:
+                  // Fallback: If exam is unknown, try backend redirect, then default to auth.html
+                  if (data.redirect) {
+                      window.location.href = data.redirect;
+                  } else {
+                      window.location.href = 'auth.html'; 
+                  }
+          }
+      } else if (data.redirect) {
+          // If login failed, but the backend still sent a redirect (e.g., to an error page)
+          window.location.href = data.redirect;
+      }
+      
+      grecaptcha.reset(loginCaptchaWidget);
+    });
+    
+  </script>
+</body>
+</html>

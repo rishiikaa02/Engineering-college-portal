@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KCET College Finder</title>
+    <style>
+        /* --- General Styles --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0; min-height: 100vh; display: flex; 
+            flex-direction: column; align-items: center; background-color: #f0f4f8; }
+        #bgVideo { position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            object-fit: cover; z-index: -101; background-color: #1a1a2e; }
+        .container { background-color: rgba(255, 255, 255, 0.95); padding: 30px; 
+            border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+            width: 90%; max-width: 800px; z-index: 10; margin: 30px auto; }
+        h2 { color: #007bff; text-align: center; margin-bottom: 25px; }
+
+        /* --- Header --- */
+        #portalHeader { width: 100%; background-color: rgba(0, 0, 0, 0.95); 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); display: flex; 
+            justify-content: space-between; align-items: center; padding: 10px 20px; 
+            z-index: 100; position: sticky; top: 0; box-sizing: border-box; }
+        .header-logo { font-weight: bold; color: white; font-size: 1.2em; }
+        
+        /* ADDED CSS: Makes the links and selector align horizontally */
+        #portalHeader nav { 
+            display: flex;
+            align-items: center; /* Vertically center the elements */
+        }
+        
+        #portalHeader nav a { text-decoration: none; color: #eee; margin-left: 10px; 
+            padding: 8px 12px; border-radius: 6px; transition: 0.2s; }
+        #portalHeader nav a:hover { background-color: rgba(255, 255, 255, 0.15); color: white; }
+        .active-nav { background-color: #007bff; color: white !important; }
+
+        /* Language Selector */
+        #languageSelect {
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: none;
+            font-weight: bold;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            /* Small margin to separate it from the last link */
+            margin-left: 10px; 
+        }
+
+        /* --- Form --- */
+        .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .form-group { flex: 1; min-width: 200px; }
+        label { font-weight: 600; margin-bottom: 5px; display: block; color: #333; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; 
+            border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #28a745; color: white; 
+            border: none; border-radius: 8px; cursor: pointer; font-size: 1.1em; font-weight: bold; }
+        button:hover { background-color: #218838; }
+
+        /* --- Results --- */
+        .college-card { border: 1px solid #e0e0e0; background-color: #fff; padding: 18px;
+            margin-bottom: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .college-card h3 { color: #007bff; margin: 0 0 10px 0; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        .highlight-stat { color: #28a745; font-weight: bold; background: #e8f5e9; padding: 2px 6px; border-radius: 4px; }
+        .no-results { text-align: center; color: #dc3545; padding: 20px; border: 2px dashed #dc3545; background: #fff0f0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop id="bgVideo"><source src="background.mp4" type="video/mp4"></video>
+
+    <header id="portalHeader">
+        <div class="header-logo" data-key="logo">PRAGATI</div>
+        <nav>
+            <a href="auth.html" class="nav-btn" data-key="home">HOME</a>
+            <a href="login.html" class="nav-btn" data-key="login">Login/Signup</a>
+            <a href="rank1.html" class="nav-btn" data-key="comedk">COMEDK</a>
+            <a href="private.html" class="nav-btn" data-key="private">Private Exams</a>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="kn">Kannada</option>
+                <option value="hi">Hindi</option>
+            </select>
+        </nav>
+    </header>
+    
+    <div class="container">
+        <h2 data-key="title">KCET College Finder</h2>
+
+        <form id="collegeForm">
+            <label for="rank" data-key="enterRank">Enter Rank:</label>
+            <input type="number" id="rank" name="rank" placeholder="E.g., 15000" required>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="branch" data-key="branch">Preferred Branch:</label>
+                    <select id="branch" name="branch">
+                        <option value="ALL" data-key="all_branches">-- All Branches --</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="ARTIFICIAL INTELLIGENCE AND DATA SCIENCE">ARTIFICIAL INTELLIGENCE AND DATA SCIENCE</option>
+                        <option value="ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING">ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING</option>
+                        <option value="INFORMATION SCIENCE AND ENGINEERING">INFORMATION SCIENCE AND ENGINEERING</option>
+                        <option value="ELECTRONICS AND COMMUNICATION ENGG">ELECTRONICS AND COMMUNICATION ENGG</option>
+                        <option value="ELECTRICAL & ELECTRONICS ENGINEERING">ELECTRICAL & ELECTRONICS ENGINEERING</option>
+                        <option value="MECHANICAL ENGINEERING">MECHANICAL ENGINEERING</option>
+                        <option value="CIVIL ENGINEERING">CIVIL ENGINEERING</option>
+                        <option value="AERO SPACE ENGINEERING">AERO SPACE ENGINEERING</option>
+                        <option value="AERONAUTICAL ENGINEERING">AERONAUTICAL ENGINEERING</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="category" data-key="category">Category:</label>
+                    <select id="category" name="category">
+                        <option value="1g">1G</option>
+                        <option value="2a">2A</option>
+                        <option value="scr" data-key="kannada_medium">Kannada Medium (SCR)</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="round" data-key="round">Counseling Round:</label>
+            <select id="round" name="round" required>
+                <option value="I" data-key="round_1">Round 1</option>
+                <option value="II" data-key="round_2">Round 2</option>
+            </select>
+
+            <button type="submit" data-key="searchBtn">Search Colleges</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        /* 🌐 TRANSLATION DICTIONARY (Updated with form option keys) */
+        const translations = {
+            en: {
+                home: "HOME",
+                login: "Login/Signup",
+                comedk: "COMEDK",
+                private: "Private Exams",
+                title: "KCET College Finder",
+                enterRank: "Enter Rank:",
+                branch: "Preferred Branch:",
+                category: "Category:",
+                round: "Counseling Round:",
+                searchBtn: "Search Colleges",
+                // Added keys for form options
+                all_branches: "-- All Branches --",
+                kannada_medium: "Kannada Medium (SCR)",
+                round_1: "Round 1",
+                round_2: "Round 2"
+            },
+            kn: {
+                home: "ಮುಖಪುಟ",
+                login: "ಲಾಗಿನ್ / ಸೈನ್ ಅಪ್",
+                comedk: "ಕಾಮೆಡ್ ಕೆ",
+                private: "ಖಾಸಗಿ ಪರೀಕ್ಷೆಗಳು",
+                title: "ಕೆಸಿಇಟಿ ಕಾಲೇಜು ಹುಡುಕಾಟ",
+                enterRank: "ರ್ಯಾಂಕ್ ನಮೂದಿಸಿ:",
+                branch: "ಆಯ್ಕೆ ಮಾಡಿದ ಶಾಖೆ:",
+                category: "ವರ್ಗ:",
+                round: "ಸಾಲಹೆಯ ಸುತ್ತು:",
+                searchBtn: "ಕಾಲೇಜುಗಳನ್ನು ಹುಡುಕಿ",
+                // Added keys for form options
+                all_branches: "-- ಎಲ್ಲಾ ಶಾಖೆಗಳು --",
+                kannada_medium: "ಕನ್ನಡ ಮಾಧ್ಯಮ (SCR)",
+                round_1: "ಸುತ್ತು 1",
+                round_2: "ಸುತ್ತು 2"
+            },
+            hi: {
+                home: "होम",
+                login: "लॉगिन/साइनअप",
+                comedk: "कोमेडके",
+                private: "प्राइवेट परीक्षा",
+                title: "KCET कॉलेज फाइंडर",
+                enterRank: "रैंक दर्ज करें:",
+                branch: "पसंदीदा शाखा:",
+                category: "श्रेणी:",
+                round: "काउंसलिंग राउंड:",
+                searchBtn: "कॉल्ज खोजें",
+                // Added keys for form options
+                all_branches: "-- सभी शाखाएं --",
+                kannada_medium: "कन्नड़ माध्यम (SCR)",
+                round_1: "राउंड 1",
+                round_2: "राउंड 2"
+            }
+        };
+
+        /* 🌐 LANGUAGE PERSISTENCE LOGIC ADDED HERE */
+        const LANGUAGE_STORAGE_KEY = 'portalLanguage';
+
+        function applyLanguage(lang) {
+            document.querySelectorAll("[data-key]").forEach(el => {
+                const key = el.getAttribute("data-key");
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            // Set the selector to the active language
+            document.getElementById("languageSelect").value = lang;
+        }
+
+        document.getElementById("languageSelect").addEventListener("change", function () {
+            const newLang = this.value;
+            localStorage.setItem(LANGUAGE_STORAGE_KEY, newLang); // SAVE the preference
+            applyLanguage(newLang);
+        });
+
+        // LOAD the saved language on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'en'; // Default to 'en'
+            applyLanguage(savedLang);
+        });
+        /* END LANGUAGE PERSISTENCE LOGIC */
+
+
+        /* Existing JavaScript Logic (unchanged) */
+        function mockGetColleges(rank, round, branch, category) {
+            console.log("Using Mock Data");
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const mockDB = [
+                        { "college name": "RV College", branch: "Computer Science", "GM": 500, "1G": 650, "2A": 1000, "SCR": 800 },
+                        { "college name": "BMS College", branch: "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE", "GM": 1200, "1G": 1500, "2A": 2200, "SCR": 2000 },
+                        { "college name": "Ramaiah Inst", branch: "ELECTRONICS AND COMMUNICATION ENGG", "GM": 2500, "1G": 3000, "2A": 3500, "SCR": 3200 },
+                        { "college name": "Dayananda Sagar", branch: "MECHANICAL ENGINEERING", "GM": 15000, "1G": 16000, "2A": 18000, "SCR": 17000 },
+                    ];
+
+                    const filtered = mockDB.filter(col => {
+                        if (branch !== "ALL" && !col.branch.toUpperCase().includes(branch.toUpperCase()) && !branch.toUpperCase().includes(col.branch.toUpperCase())) {
+                            return false;
+                        }
+                        let cutoff = col[category] || col["GM"];
+                        return cutoff >= parseInt(rank);
+                    });
+                    resolve({ colleges: filtered });
+                }, 500);
+            });
+        }
+
+        document.getElementById("collegeForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const rank = e.target.rank.value;
+            const round = e.target.round.value;
+            const branch = e.target.branch.value;
+            const category = e.target.category.value;
+            const resultDiv = document.getElementById("result");
+
+            resultDiv.innerHTML = '<p style="text-align:center; color:#007bff;">Searching...</p>';
+
+            let data;
+            try {
+                const res = await fetch("http://localhost:5000/getColleges", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ rank, round, branch, category, exam: 'KCET' })
+                });
+                if (!res.ok) throw new Error("Server Error");
+                data = await res.json();
+            } catch (err) {
+                console.error(err);
+                data = await mockGetColleges(rank, round, branch, category);
+            }
+
+            if (data.colleges && data.colleges.length > 0) {
+                let html = `<h3>Found ${data.colleges.length} Colleges</h3>`;
+                data.colleges.forEach(col => {
+                    let userCutoff = col[category] !== undefined ? col[category] : (col.cutoff || 'N/A');
+                    html += `
+                        <div class="college-card">
+                            <h3>${col["college name"]} - ${col.branch}</h3>
+                            <p><b>Your Category (${category}) Cutoff:</b> 
+                            <span class="highlight-stat">${userCutoff}</span></p>
+                        </div>`;
+                });
+                resultDiv.innerHTML = html;
+            } else {
+                resultDiv.innerHTML = `<div class="no-results"><h3>No Matches</h3><p>Try a higher rank or "All Branches".</p></div>`;
+            }
+        });
+    </script>
+</body>
+</html>

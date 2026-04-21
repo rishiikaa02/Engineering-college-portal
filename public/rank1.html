@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMEDK College Finder</title>
+
+    <style>
+        /* --- General Portal Styles --- */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0; padding: 0; min-height: 100vh; display: flex; 
+            flex-direction: column; align-items: center; 
+            background-color: #f0f4f8; }
+        #bgVideo { position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            object-fit: cover; z-index: -101; background-color: #1a1a2e; }
+
+        .container { background-color: rgba(255, 255, 255, 0.95); 
+            padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+            width: 90%; max-width: 800px; z-index: 10; margin: 30px auto; }
+
+        h2 { color: #007bff; text-align: center; margin-bottom: 25px; }
+        
+        /* --- Header Styles (Modified for Alignment) --- */
+        #portalHeader { width: 100%; background-color: rgba(0, 0, 0, 0.95); 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); display: flex; 
+            justify-content: space-between; align-items: center; padding: 10px 20px;
+            z-index: 100; position: sticky; top: 0; box-sizing: border-box; }
+
+        .header-logo { font-weight: bold; color: white; font-size: 1.2em; }
+        
+        /* REQUIRED CHANGE: Make <nav> a flex container to align its children horizontally */
+        nav { 
+            display: flex;
+            align-items: center; 
+        }
+        
+        nav a { color: #eee; margin-left: 10px; text-decoration: none; padding: 8px 12px;
+            border-radius: 6px; transition: 0.2s; }
+        nav a:hover { background-color: rgba(255,255,255,0.15); }
+
+        /* LANGUAGE SELECTOR */
+        #languageSelect {
+            padding: 6px 10px; border-radius: 6px; background: #007bff;
+            color: white; font-weight: bold; cursor: pointer; border: none;
+            margin-left: 10px; /* Added spacing from the last link */
+        }
+
+        /* --- Form Styles --- */
+        .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
+        .form-group { flex: 1; min-width: 200px; }
+
+        label { font-weight: 600; margin-bottom: 5px; display: block; color: #333; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 15px;
+            border: 1px solid #ccc; border-radius: 8px; font-size: 1em; }
+
+        button { width: 100%; padding: 12px; background-color: #28a745; color: white;
+            font-weight: bold; border-radius: 8px; font-size: 1.1em; cursor: pointer; }
+        button:hover { background-color: #218838; }
+
+        /* --- Results Styles --- */
+        .college-card { border: 1px solid #e0e0e0; background: #fff; padding: 18px;
+            border-radius: 10px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+
+        .college-card h3 { color: #007bff; margin-top: 0; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+
+        .highlight-stat { background: #e8f5e9; padding: 3px 6px; border-radius: 4px; color: #28a745; font-weight: bold; }
+
+        .no-results { text-align: center; color: #dc3545; padding: 20px;
+            border: 2px dashed #dc3545; border-radius: 10px; background: #fff0f0; }
+    </style>
+</head>
+
+<body>
+    <video autoplay muted loop id="bgVideo">
+        <source src="background.mp4" type="video/mp4">
+    </video>
+
+    <header id="portalHeader">
+        <div class="header-logo" data-key="logo">PRAGATI</div>
+
+        <nav>
+            <a href="auth.html" data-key="home">HOME</a>
+            <a href="login.html" data-key="login">Login/Signup</a>
+            <a href="rank.html" data-key="kcet">KCET</a>
+            <a href="private.html" data-key="private">Private Exams</a>
+
+            <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="kn">Kannada</option>
+                <option value="hi">Hindi</option>
+            </select>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2 data-key="title">COMEDK College Finder</h2> 
+
+        <form id="collegeForm">
+            <label for="rank" data-key="enterRank">Enter Rank:</label>
+            <input type="number" id="rank" placeholder="Eg: 15000" required>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="branch" data-key="branch">Preferred Branch:</label>
+                    <select id="branch">
+                        <option value="ALL" data-key="all_branches">-- All Branches --</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="ARTIFICIAL INTELLIGENCE AND DATA SCIENCE">AI & Data Science</option>
+                        <option value="ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING">AI & Machine Learning</option>
+                        <option value="INFORMATION SCIENCE AND ENGINEERING">Information Science</option>
+                        <option value="ELECTRONICS AND COMMUNICATION ENGG">Electronics & Comm.</option>
+                        <option value="ELECTRICAL & ELECTRONICS ENGINEERING">Electrical & Electronics</option>
+                        <option value="MECHANICAL ENGINEERING">Mechanical</option>
+                        <option value="CIVIL ENGINEERING">Civil</option>
+                        <option value="AERO SPACE ENGINEERING">Aerospace</option>
+                        <option value="AERONAUTICAL ENGINEERING">Aeronautical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category" data-key="category">Category:</label>
+                    <select id="category">
+                        <option value="GM" data-key="gm_category">General Merit (GM)</option>
+                        <option value="SCR" data-key="kkr_category">Hyderabad-Karnataka (KKR/SCR)</option>
+                    </select>
+                </div>
+            </div>
+
+            <label for="round" data-key="round">Select Counseling Round:</label>
+            <select id="round">
+                <option value="I" data-key="round_1">COMEDK Round 1</option>
+                <option value="II" data-key="round_2">COMEDK Round 2</option>
+            </select>
+
+            <button type="submit" data-key="searchBtn">Get Colleges</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        /* 🌐 TRANSLATION DICTIONARY (Updated with form option keys) */
+        const translations = {
+            en: {
+                home: "HOME",
+                login: "Login/Signup",
+                kcet: "KCET",
+                private: "Private Exams",
+                title: "COMEDK College Finder",
+                enterRank: "Enter Rank:",
+                branch: "Preferred Branch:",
+                category: "Category:",
+                round: "Select Counseling Round:",
+                searchBtn: "Get Colleges",
+                // Added keys for form options
+                all_branches: "-- All Branches --",
+                gm_category: "General Merit (GM)",
+                kkr_category: "Hyderabad-Karnataka (KKR/SCR)",
+                round_1: "COMEDK Round 1",
+                round_2: "COMEDK Round 2"
+            },
+            kn: {
+                home: "ಮುಖಪುಟ",
+                login: "ಲಾಗಿನ್ / ಸೈನ್ ಅಪ್",
+                kcet: "ಕೆಸಿಇಟಿ",
+                private: "ಖಾಸಗಿ ಪರೀಕ್ಷೆಗಳು",
+                title: "ಕಾಮೆಡ್ ಕೆ ಕಾಲೇಜು ಹುಡುಕಾಟ",
+                enterRank: "ರ್ಯಾಂಕ್ ನಮೂದಿಸಿ:",
+                branch: "ಪಸಂದಿನ ವಿಭಾಗ:",
+                category: "ವರ್ಗ:",
+                round: "ಸಾಲಹೆ ಸುತ್ತು ಆಯ್ಕೆಮಾಡಿ:",
+                searchBtn: "ಕಾಲೇಜುಗಳನ್ನು ಹುಡುಕಿ",
+                // Added keys for form options
+                all_branches: "-- ಎಲ್ಲಾ ವಿಭಾಗಗಳು --",
+                gm_category: "ಸಾಮಾನ್ಯ ಮೆರಿಟ್ (GM)",
+                kkr_category: "ಹೈದರಾಬಾದ್-ಕರ್ನಾಟಕ (KKR/SCR)",
+                round_1: "ಕಾಮೆಡ್ ಕೆ ಸುತ್ತು 1",
+                round_2: "ಕಾಮೆಡ್ ಕೆ ಸುತ್ತು 2"
+            },
+            hi: {
+                home: "होम",
+                login: "लॉगिन / साइनअप",
+                kcet: "KCET",
+                private: "प्राइवेट परीक्षा",
+                title: "COMEDK कॉलेज फाइंडर",
+                enterRank: "रैंक दर्ज करें:",
+                branch: "पसंदीदा शाखा:",
+                category: "श्रेणी:",
+                round: "काउंसलिंग राउंड चुनें:",
+                searchBtn: "कॉल्ज खोजें",
+                // Added keys for form options
+                all_branches: "-- सभी शाखाएं --",
+                gm_category: "जनरल मेरिट (GM)",
+                kkr_category: "हैदराबाद-कर्नाटक (KKR/SCR)",
+                round_1: "कोमेडके राउंड 1",
+                round_2: "कोमेडके राउंड 2"
+            }
+        };
+
+        /* 🌐 LANGUAGE PERSISTENCE LOGIC ADDED HERE */
+        const LANGUAGE_STORAGE_KEY = 'portalLanguage';
+
+        function applyLanguage(lang) {
+            document.querySelectorAll("[data-key]").forEach(el => {
+                let key = el.getAttribute("data-key");
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            // Set the selector to the active language
+            document.getElementById("languageSelect").value = lang;
+        }
+
+        document.getElementById("languageSelect").addEventListener("change", function() {
+            const newLang = this.value;
+            localStorage.setItem(LANGUAGE_STORAGE_KEY, newLang); // SAVE the preference
+            applyLanguage(newLang);
+        });
+
+        // LOAD the saved language on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedLang = localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'en'; // Default to 'en'
+            applyLanguage(savedLang);
+        });
+        /* END LANGUAGE PERSISTENCE LOGIC */
+
+
+        /* ---------------- EXISTING COMEDK LOGIC (UNCHANGED) ---------------- */
+
+        function mockGetColleges(rank, round, branch, category) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const mockDB = [
+                        { "college name": "RV College", branch: "Computer Science", "GM": 400, "KKR": 1200 },
+                        { "college name": "BMS College", branch: "INFORMATION SCIENCE AND ENGINEERING", "GM": 1500, "KKR": 3000 },
+                        { "college name": "Ramaiah Institute", branch: "ELECTRONICS AND COMMUNICATION ENGG", "GM": 2200, "KKR": 4500 }
+                    ];
+
+                    const filtered = mockDB.filter(col => {
+                        if (branch !== "ALL" && !col.branch.toUpperCase().includes(branch.toUpperCase()))
+                            return false;
+
+                        let key = (category === "SCR") ? "KKR" : "GM";
+                        return col[key] >= parseInt(rank);
+                    });
+
+                    resolve({ colleges: filtered });
+                }, 500);
+            });
+        }
+
+        document.getElementById("collegeForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            // Corrected way to get form values
+            const rank = document.getElementById("rank").value;
+            const round = document.getElementById("round").value;
+            const branch = document.getElementById("branch").value;
+            const category = document.getElementById("category").value;
+
+            const result = document.getElementById("result"); // Define result here
+
+            result.innerHTML = `<p style='text-align:center; color:#007bff;'>Searching...</p>`;
+
+            let data;
+            try {
+                const res = await fetch("http://localhost:5000/getColleges", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ rank, round, branch, category, exam: "COMEDK" })
+                });
+
+                if (!res.ok) throw new Error();
+                data = await res.json();
+            } catch {
+                data = await mockGetColleges(rank, round, branch, category);
+            }
+
+            if (data.colleges && data.colleges.length > 0) {
+                let html = `<h3>Found ${data.colleges.length} Colleges</h3>`;
+
+                data.colleges.forEach(col => {
+                    let cut = col[category] || col.GM;
+                    html += `
+                        <div class="college-card">
+                            <h3>${col["college name"]} - ${col.branch}</h3>
+                            <p><b>Cutoff:</b> <span class="highlight-stat">${cut}</span></p>
+                        </div>`;
+                });
+
+                result.innerHTML = html;
+            } else {
+                result.innerHTML = `
+                    <div class="no-results">
+                        <h3>No Colleges Found</h3>
+                        <p>Try expanding branch or increasing rank range.</p>
+                    </div>`;
+            }
+        });
+    </script>
+
+</body>
+</html>
